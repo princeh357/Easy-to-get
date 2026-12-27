@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy to Get | Beauty Store</title>
+<style>
+:root{--ink:#28212a;--pink:#f6dce8;--rose:#a33c68;--cream:#fffaf7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--cream)}
+header{padding:24px 6%;background:linear-gradient(120deg,#f8e6ee,#fff8f2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-family:Georgia,serif;margin:0;font-size:34px}header p{margin:6px 0 0;color:#6d5963}
+nav a,.btn{color:white;background:var(--rose);padding:11px 17px;border-radius:22px;text-decoration:none;border:0;display:inline-block}
+.hero{text-align:center;padding:64px 18px 48px;background:#fdf0f5}.hero h2{font:40px Georgia,serif;margin:0 0 12px}.hero p{max-width:550px;margin:0 auto 22px;line-height:1.6}
+main{padding:34px 6%}.section-title{text-align:center;font:30px Georgia,serif;margin:8px 0 24px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.product{background:white;border:1px solid #f0e3e8;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #5a2b3b0c}
+.product img{width:100%;height:190px;object-fit:cover;background:#f7e9ef}.product .body{padding:16px}.product h3{margin:0 0 8px}.muted{color:#766b70;line-height:1.5}.price{font-weight:bold;color:var(--rose);margin:12px 0}
+footer{text-align:center;padding:28px;background:#f7e8ee;color:#62545b}#empty{display:none;text-align:center;padding:30px;color:#766b70}
+</style></head>
+<body>
+<header><div><h1>Easy to Get</h1><p>Makeup & Beauty Store</p></div><nav><a href="https://wa.me/923085273383">Order on WhatsApp</a></nav></header>
+<section class="hero"><h2>Your Beauty, Your Style</h2><p>Discover beauty essentials and everyday favourites. Browse our products and order directly through WhatsApp.</p><a class="btn" href="#products">Shop Now</a></section>
+<main><h2 class="section-title" id="products">Our Products</h2><div class="products" id="productList"></div><div id="empty">Products will appear here when added from the Admin Portal.</div></main>
+<footer><strong>Easy to Get</strong><br>For orders and enquiries: 0308 5273383</footer>
+<script>
+const KEY='easyToGetProducts_v1';
+const defaults=[
+{id:'p1',name:'Everyday Lipstick',description:'A beautiful everyday makeup essential.',price:'Price on request',image:''},
+{id:'p2',name:'Beauty Essentials',description:'Your must-have beauty favourites.',price:'Price on request',image:''},
+{id:'p3',name:'Glow Collection',description:'Add a fresh glow to your beauty routine.',price:'Price on request',image:''}
+];
+function readProducts(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:defaults}catch(e){return defaults}}
+function render(){const items=readProducts(),list=document.getElementById('productList');list.innerHTML='';document.getElementById('empty').style.display=items.length?'none':'block';
+items.forEach(p=>{const card=document.createElement('article');card.className='product';if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;card.appendChild(img)}
+const body=document.createElement('div');body.className='body';const h=document.createElement('h3');h.textContent=p.name;const d=document.createElement('p');d.className='muted';d.textContent=p.description||'';const price=document.createElement('div');price.className='price';price.textContent=p.price||'Price on request';const a=document.createElement('a');a.className='btn';a.href='https://wa.me/923085273383?text='+encodeURIComponent('I want to order: '+p.name);a.textContent='Order Now';body.append(h,d,price,a);card.appendChild(body);list.appendChild(card)})}
+render();window.addEventListener('storage',render);
+</script></body></html>

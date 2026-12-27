@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Easy to Get | Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:#2d2430;font-family:Arial,sans-serif}.wrap{max-width:900px;margin:28px auto;padding:18px}
+h1{font:32px Georgia,serif}.panel{background:white;border:1px solid #f0dce5;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 5px 20px #59263b0c}
+label{display:block;font-weight:bold;margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #d9c8d0;border-radius:9px;font:inherit}textarea{min-height:75px}
+button{border:0;border-radius:22px;padding:11px 17px;background:#a33c68;color:white;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}.secondary{background:#76616c}.danger{background:#a83232}
+.item{padding:13px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.hint{color:#6f6269;line-height:1.5;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>Easy to Get — Admin Portal</h1><p class="hint">Add and manage products shown on your store's main page.</p>
+<section class="panel"><h2 id="formTitle">Add Product</h2><form id="productForm">
+<input type="hidden" id="editId">
+<label>Product name</label><input id="name" required placeholder="e.g. Matte Lipstick">
+<label>Description</label><textarea id="description" placeholder="Short product description"></textarea>
+<label>Price</label><input id="price" placeholder="e.g. Rs. 1,500">
+<label>Image URL (optional)</label><input id="image" type="url" placeholder="https://...">
+<button type="submit">Save Product</button><button type="button" class="secondary" id="cancel" style="display:none">Cancel Edit</button>
+</form></section>
+<section class="panel"><h2>Store Products</h2><div id="items"></div></section>
+<section class="panel"><h2>Open Store</h2><a href="./" target="_blank">View Easy to Get website</a><p class="hint">Important: products sync between these two pages in the same browser/device using local storage. This is not a secure, multi-user admin system or cloud database. Orders are still received through WhatsApp.</p></section>
+</div>
+<script>
+const KEY='easyToGetProducts_v1';
+const defaults=[
+{id:'p1',name:'Everyday Lipstick',description:'A beautiful everyday makeup essential.',price:'Price on request',image:''},
+{id:'p2',name:'Beauty Essentials',description:'Your must-have beauty favourites.',price:'Price on request',image:''},
+{id:'p3',name:'Glow Collection',description:'Add a fresh glow to your beauty routine.',price:'Price on request',image:''}
+];
+function get(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:defaults}catch(e){return defaults}}
+function set(v){localStorage.setItem(KEY,JSON.stringify(v))}
+const form=document.getElementById('productForm'),items=document.getElementById('items');
+function reset(){form.reset();document.getElementById('editId').value='';document.getElementById('formTitle').textContent='Add Product';document.getElementById('cancel').style.display='none'}
+function render(){items.innerHTML='';const data=get();if(!data.length){items.textContent='No products yet. Add one above.';return}
+data.forEach(p=>{const row=document.createElement('div');row.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('div');small.className='hint';small.textContent=(p.price||'Price on request')+' — '+(p.description||'');info.append(strong,small);
+const actions=document.createElement('div');const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>{document.getElementById('editId').value=p.id;document.getElementById('name').value=p.name;document.getElementById('description').value=p.description||'';document.getElementById('price').value=p.price||'';document.getElementById('image').value=p.image||'';document.getElementById('formTitle').textContent='Edit Product';document.getElementById('cancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'})};
+const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete '+p.name+'?')){set(get().filter(x=>x.id!==p.id));render()}};actions.append(edit,del);row.append(info,actions);items.appendChild(row)})}
+form.addEventListener('submit',e=>{e.preventDefault();const data=get(),id=document.getElementById('editId').value;const p={id:id||('p'+Date.now()),name:document.getElementById('name').value.trim(),description:document.getElementById('description').value.trim(),price:document.getElementById('price').value.trim()||'Price on request',image:document.getElementById('image').value.trim()};if(id){set(data.map(x=>x.id===id?p:x))}else{set([...data,p])}reset();render();alert('Product saved. Open the store in this same browser to see it.')});
+document.getElementById('cancel').onclick=reset;render();
+</script></body></html>
