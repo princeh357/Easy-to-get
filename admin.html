@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy to Get | Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:#30252b;font-family:Arial,sans-serif}
+header{background:#382630;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+header strong{font: bold 25px Georgia}main{max-width:1050px;margin:28px auto;padding:0 16px}
+.notice{background:#fff0d9;border:1px solid #f0d39b;padding:12px 14px;border-radius:10px;line-height:1.5}
+.tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}.tabs button,button{border:0;border-radius:8px;padding:10px 14px;background:#a95173;color:#fff;cursor:pointer}
+.tabs button.active{background:#382630}.panel{background:#fff;border:1px solid #eedfe5;border-radius:12px;padding:18px;margin:12px 0}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddcbd3;border-radius:8px;margin:6px 0 12px;font:inherit}
+label{font-size:13px;font-weight:bold}form{max-width:560px}.row{display:flex;gap:12px}.row>*{flex:1}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;font-size:14px}
+.del{background:#8b344c}.muted{color:#786b72;font-size:13px}.hidden{display:none}
+@media(max-width:600px){.row{display:block}table{display:block;overflow:auto}}
+</style></head>
+<body>
+<header><strong>Easy to Get</strong><span>Admin Portal · Preview</span></header>
+<main>
+<div class="notice"><b>Important:</b> This is a browser-only starter admin page. Products are saved only in this browser; it has no secure login, shared database, or live customer-order connection yet. Do not enter customer personal/payment information here.</div>
+<div class="tabs"><button class="active" data-tab="products">Products</button><button data-tab="orders">Orders</button></div>
+<section id="products" class="panel">
+<h2>Manage Products</h2>
+<form id="productForm"><input type="hidden" id="editId"><label>Product name</label><input id="name" required placeholder="e.g. Rose Lipstick"><label>Price (PKR)</label><input id="price" type="number" min="0" required placeholder="e.g. 1500"><label>Description</label><textarea id="desc" rows="3" placeholder="Short product description"></textarea><button type="submit">Save Product</button> <button type="button" id="reset" style="background:#806d76">Clear</button></form>
+<h3>Product List</h3><div id="productList"></div>
+</section>
+<section id="orders" class="panel hidden"><h2>Orders</h2><p class="muted">No live orders are connected. Orders placed on the public website currently open WhatsApp.</p><p>To receive orders, customers can message your store on WhatsApp:</p><a href="https://wa.me/923085273383">Open store WhatsApp</a></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let items=JSON.parse(localStorage.getItem('etg_products')||'[]');
+function save(){localStorage.setItem('etg_products',JSON.stringify(items));render()}
+function render(){if(!items.length){$('productList').innerHTML='<p class="muted">No products added yet.</p>';return}
+$('productList').innerHTML='<table><thead><tr><th>Product</th><th>Price</th><th>Description</th><th>Actions</th></tr></thead><tbody>'+items.map(p=>`<tr><td>${esc(p.name)}</td><td>Rs ${Number(p.price).toLocaleString()}</td><td>${esc(p.desc)}</td><td><button onclick="editItem('${p.id}')">Edit</button> <button class="del" onclick="deleteItem('${p.id}')">Delete</button></td></tr>`).join('')+'</tbody></table>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('productForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let p={id,name:$('name').value.trim(),price:$('price').value,desc:$('desc').value.trim()};let i=items.findIndex(x=>x.id===id);if(i<0)items.push(p);else items[i]=p;save();$('productForm').reset();$('editId').value=''});
+window.editItem=id=>{let p=items.find(x=>x.id===id);$('editId').value=p.id;$('name').value=p.name;$('price').value=p.price;$('desc').value=p.desc;window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteItem=id=>{if(confirm('Delete this product?')){items=items.filter(x=>x.id!==id);save()}};
+$('reset').onclick=()=>{$('productForm').reset();$('editId').value=''};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('products').classList.toggle('hidden',b.dataset.tab!=='products');$('orders').classList.toggle('hidden',b.dataset.tab!=='orders')});
+render();
+</script></body></html>
