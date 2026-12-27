@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy to Get | Beauty Store</title>
+<meta name="description" content="Discover beauty and makeup essentials at Easy to Get.">
+<style>
+:root{--ink:#292126;--muted:#756b70;--pink:#f7e7ed;--rose:#b45d7c;--cream:#fffaf8;--line:#eadde2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:2}
+.logo{font-family:Georgia,serif;font-size:27px;font-weight:bold;color:#8f4965}.logo small{display:block;font:10px Arial;letter-spacing:3px;text-align:center;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:70px 7%;background:linear-gradient(110deg,#f7e7ed,#fff7f3);display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font:clamp(38px,6vw,66px) Georgia,serif;margin:0 0 16px}.hero p{color:var(--muted);line-height:1.7;max-width:480px}
+.btn{display:inline-block;background:var(--rose);color:white;padding:13px 21px;border:0;border-radius:30px;text-decoration:none;font-weight:bold;cursor:pointer}
+.hero-art{min-height:250px;border-radius:48% 48% 12px 12px;background:radial-gradient(circle at 50% 35%,#fff 0 12%,transparent 13%),linear-gradient(145deg,#d99ab1,#f4d9e2 55%,#b76d88);display:grid;place-items:center;color:#fff;font:italic 30px Georgia}
+section{padding:48px 6%}.section-head{text-align:center;margin-bottom:25px}.section-head h2{font:34px Georgia;margin:0 0 8px}.section-head p{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pic{height:180px;display:grid;place-items:center;background:var(--pink);font-size:58px}.product-info{padding:16px}.product h3{margin:0 0 8px}.price{color:var(--rose);font-weight:bold;margin:10px 0 14px}
+.about{background:#f8edf1;text-align:center}.about p{max-width:650px;margin:auto;line-height:1.8;color:var(--muted)}
+footer{text-align:center;padding:25px;background:#33252d;color:#fff;font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:48px 7%}.hero-art{min-height:180px}.products{grid-template-columns:1fr 1fr}nav a{margin-left:9px;font-size:12px}}
+@media(max-width:430px){.products{grid-template-columns:1fr}header{padding:14px 4%}.logo{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Easy to Get<small>MAKEUP & BEAUTY</small></div><nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero"><div><p style="letter-spacing:3px;color:#9c5571;font-weight:bold">YOUR BEAUTY, YOUR WAY</p><h1>Feel beautiful.<br>Every day.</h1><p>Discover your everyday beauty essentials, makeup favourites and little treats that make you feel special.</p><a class="btn" href="#shop">Explore Collection</a></div><div class="hero-art">Beauty begins with you</div></div>
+<section id="shop"><div class="section-head"><h2>Shop Beauty</h2><p>A little something to make every day glow.</p></div>
+<div class="products">
+<article class="product"><div class="pic">💄</div><div class="product-info"><h3>Everyday Lipstick</h3><p>Beautiful colour for every moment.</p><div class="price">Price on request</div><a class="btn" href="https://wa.me/923085273383?text=Hi%20Easy%20to%20Get%2C%20I%20want%20to%20order%20Everyday%20Lipstick">Order on WhatsApp</a></div></article>
+<article class="product"><div class="pic">🧴</div><div class="product-info"><h3>Beauty Essentials</h3><p>Your daily beauty-care favourites.</p><div class="price">Price on request</div><a class="btn" href="https://wa.me/923085273383?text=Hi%20Easy%20to%20Get%2C%20I%20want%20to%20order%20Beauty%20Essentials">Order on WhatsApp</a></div></article>
+<article class="product"><div class="pic">✨</div><div class="product-info"><h3>Glow Collection</h3><p>Add a little glow to your routine.</p><div class="price">Price on request</div><a class="btn" href="https://wa.me/923085273383?text=Hi%20Easy%20to%20Get%2C%20I%20want%20to%20order%20Glow%20Collection">Order on WhatsApp</a></div></article>
+</div></section>
+<section class="about" id="about"><div class="section-head"><h2>Welcome to Easy to Get</h2></div><p>We bring beauty and makeup essentials together in one place. Browse our collection and contact us directly to ask about products, availability and prices.</p></section>
+<section id="contact" style="text-align:center"><div class="section-head"><h2>Let's talk beauty</h2><p>For orders and product enquiries, message us on WhatsApp.</p></div><a class="btn" href="https://wa.me/923085273383">Chat on WhatsApp</a></section>
+</main><footer>© <span id="year"></span> Easy to Get · Makeup & Beauty Store</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
